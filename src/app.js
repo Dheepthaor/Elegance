@@ -2,15 +2,16 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 
-// ❌ removed connectDB from here
+import connectDB from "./config/db.js";
 
 // Routes
 import userRouter from "./routes/user/auth.js";
 import adminProductRoutes from "./routes/admin/adminProductRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
 
-
 dotenv.config();
+
+connectDB();
 
 const app = express();
 
@@ -20,7 +21,10 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(
   cors({
-    origin: "*", // change later after frontend deploy
+    origin: [
+      "http://localhost:5173",
+      "https://elegance-frontend-pi.vercel.app",
+    ],
     credentials: true,
   })
 );
@@ -29,7 +33,6 @@ app.use(
 app.use("/api/auth", userRouter);
 app.use("/api/admin", adminProductRoutes);
 app.use("/api/products", productRoutes);
-
 
 /* ---------- Default Route ---------- */
 app.get("/", (req, res) => {
